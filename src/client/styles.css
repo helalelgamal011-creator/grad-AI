@@ -1424,6 +1424,54 @@ main::-webkit-scrollbar-thumb:hover {
   }
 }
 
+.source-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.source-chips-label {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--text-tertiary);
+  margin-inline-end: 2px;
+}
+
+.source-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(245, 166, 35, 0.1);
+  border: 1px solid rgba(245, 166, 35, 0.28);
+  color: var(--text-primary);
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+  max-width: 100%;
+}
+
+.source-chip-book {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 240px;
+}
+
+.source-chip-page {
+  font-weight: 700;
+  color: var(--amber-bright);
+  background: rgba(245, 166, 35, 0.14);
+  padding: 0 6px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
 .msg-meta {
   display: flex;
   align-items: center;

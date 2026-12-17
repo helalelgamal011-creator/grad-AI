@@ -55,19 +55,11 @@
 
 ## Screenshots
 
-> Add screenshots to [`docs/screenshots/`](docs/screenshots/README.md) using the filenames below.
-
 ### Welcome Screen & Mode Controls
 ![Welcome screen and starter cards](docs/screenshots/welcome-home.png)
 
 ### Bilingual Chat & Textbook Citations
 ![Bilingual RAG chat with source citations](docs/screenshots/chat-rag-citations.png)
-
-### PDF Upload Manager & Diagram Explanation
-![Uploaded PDF manager and diagram explanation](docs/screenshots/pdf-upload-diagram.png)
-
-### Voice Input & Image OCR
-![Voice recording and image OCR attachment](docs/screenshots/voice-and-vision.png)
 
 ---
 
@@ -273,7 +265,7 @@ agent/
     ├── TEAM.md                     # Team roster & branch ownership
     ├── README-legacy.txt           # Historical legacy notes
     ├── features/                   # Per-track specifications (ui, dialect, voice, vision)
-    └── screenshots/                # UI screenshot placeholders
+    └── screenshots/                # UI screenshots
 ```
 
 ---

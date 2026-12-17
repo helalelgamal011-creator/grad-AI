@@ -79,13 +79,28 @@ function BotBubble({ msg, onExplainPdfPage }) {
   const isStreaming = msg.thinkingLabel === "بيكتب…";
   const isSearchingBooks = msg.thinkingLabel === "بيراجع الكتب…";
 
-  // Deduplicate cited visual PDF pages so the student gets a 1-click "Explain diagram" shortcut.
+  // Deduplicate cited sources (book + page) from retrieval tools for readable chips under the answer,
+  // and collect visual PDF pages for the 1-click "Explain diagram" shortcut.
+  const sources = [];
+  const seenSourceKeys = new Set();
   const visualPdfPages = [];
   const seenVisualKeys = new Set();
   for (const t of msg.tools || []) {
+    if (t?.ok === false) continue;
     const results = t?.result?.results;
     if (!Array.isArray(results)) continue;
+    const isRetrievalTool =
+      t.name === "search_college" ||
+      t.name === "search_docs" ||
+      t.name === "search_pdf";
     for (const r of results) {
+      if (isRetrievalTool && r?.book && r?.page != null) {
+        const srcKey = `${r.book}#${r.page}`;
+        if (!seenSourceKeys.has(srcKey)) {
+          seenSourceKeys.add(srcKey);
+          sources.push({ book: r.book, page: r.page });
+        }
+      }
       if (r?.docId && r?.hasVisuals && r?.page) {
         const key = `${r.docId}#${r.page}`;
         if (!seenVisualKeys.has(key)) {
@@ -119,10 +134,28 @@ function BotBubble({ msg, onExplainPdfPage }) {
         ) : (
           <div
             className="bot-markdown"
+            dir="auto"
             dangerouslySetInnerHTML={{
               __html: renderMarkdown(msg.content || ""),
             }}
           />
+        )}
+
+        {sources.length > 0 && !msg.error && (
+          <div className="source-chips" aria-label="المصادر">
+            <span className="source-chips-label">📚 المصادر:</span>
+            {sources.map((src) => (
+              <span
+                key={`${src.book}#${src.page}`}
+                className="source-chip"
+                dir="ltr"
+                title={`${src.book} — p.${src.page}`}
+              >
+                <span className="source-chip-book">{src.book}</span>
+                <span className="source-chip-page">p.{src.page}</span>
+              </span>
+            ))}
+          </div>
         )}
 
         <AnimatePresence mode="wait">
@@ -202,7 +235,7 @@ export default function ChatMessages({ messages, onExplainPdfPage }) {
             {msg.attachment && (
               <div className="msg-attach-label">📎 {msg.attachment}</div>
             )}
-            <div className="bubble-user msg">{msg.content}</div>
+            <div className="bubble-user msg" dir="auto">{msg.content}</div>
           </motion.div>
         ) : (
           <BotBubble key={msg.id} msg={msg} onExplainPdfPage={onExplainPdfPage} />
