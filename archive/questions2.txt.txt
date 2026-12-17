@@ -1,9 +1,0 @@
-# question | expected tool
-سارة عندها كام في الخلية؟ | get_student_results
-إيه المواضيع اللي أحمد محتاج يذاكرها؟ | find_weak_topics
-عايز ملخص عن التنفس الخلوي من المحاضرة | get_lecture_text
-اعملي سؤال واحد عن البناء الضوئي من المحاضرة | get_lecture_text
-مين الأضعف في الخلية بين أحمد ومحمد؟ | get_student_results
-إيه معنى كلمة ديمقراطية؟ | none
-محمد محتاج مراجعة في أنهي درس؟ | find_weak_topics
-كام جرام في الكيلو؟ | none
