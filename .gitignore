@@ -24,3 +24,6 @@ data/college/*
 # User-uploaded PDFs, generated embeddings, and cached local OCR language models
 data/uploads/
 data/models/
+
+# Local archive bundles
+code.zip

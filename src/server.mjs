@@ -8,7 +8,7 @@ import { promisify } from "node:util";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { dirname, extname, join, resolve } from "node:path";
-import { runAgent, MODEL, OLLAMA_URL, geminiEnabled } from "./agent.mjs";
+import { runAgent, MODEL, OLLAMA_URL } from "./agent.mjs";
 import { cleanDialect } from "./dialect/cleaner.mjs";
 import { MAX_AUDIO_BYTES, transcribeAudioBuffer } from "./voice/transcribe.mjs";
 import { MAX_IMAGE_BYTES, runTwoPassTesseractOcr } from "./vision/vision.mjs";

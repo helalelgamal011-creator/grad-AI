@@ -19,7 +19,6 @@ export default function Header({
   onModelChange,
   currentMode,
   onModeChange,
-  geminiOn,
   onClear,
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -66,9 +65,7 @@ export default function Header({
             Grad AI <span className="brand-tag">مساعد المذاكرة</span>
           </h1>
           <div className="brand-sub">
-            {geminiOn
-              ? "مواد الكلية محليًا + أسئلة خارج المنهج عبر Gemini"
-              : "مواد الكلية تُجاب محليًا من الكتب"}
+            مواد الكلية تُجاب محليًا من الكتب
           </div>
         </div>
       </div>

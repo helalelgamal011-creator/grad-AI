@@ -7,11 +7,7 @@ function ToolItem({ tool, index }) {
   const [open, setOpen] = useState(false);
 
   let summaryText = "";
-  if (tool.name === "gemini_fallback") {
-    summaryText = tool.ok
-      ? "🌐 تم الاستعانة بـ Gemini (أونلاين)"
-      : "🌐 تعذّر الوصول لـ Gemini";
-  } else if (tool.name === "search_pdf") {
+  if (tool.name === "search_pdf") {
     const q = tool.args?.query || "";
     summaryText = `📄 بحث في ملف الـ PDF${q ? ` (${q})` : ""}`;
   } else if (tool.name === "search_docs") {

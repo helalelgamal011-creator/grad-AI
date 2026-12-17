@@ -13,7 +13,6 @@ export default function App() {
   const [ollamaOnline, setOllamaOnline] = useState(null);
   const [models, setModels] = useState([]);
   const [selectedModel, setSelectedModel] = useState("");
-  const [geminiOn, setGeminiOn] = useState(false);
   const [currentMode, setCurrentMode] = useState("fast");
 
   const [messages, setMessages] = useState([]);
@@ -83,7 +82,6 @@ export default function App() {
         } else if (names.length) {
           setSelectedModel(names[0]);
         }
-        setGeminiOn(Boolean(s.gemini));
         setOllamaOnline(Boolean(s.ollama));
         if (s.pdfLimits) setPdfLimits(s.pdfLimits);
         if (s.visionModel) setVisionModel(s.visionModel);
@@ -331,7 +329,6 @@ export default function App() {
           onModelChange={setSelectedModel}
           currentMode={currentMode}
           onModeChange={(m) => applyMode(m, true)}
-          geminiOn={geminiOn}
           onClear={handleClear}
         />
 

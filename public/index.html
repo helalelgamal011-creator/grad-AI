@@ -1859,7 +1859,7 @@
     const attachTray = $("#attachTray");
     const modeFast = $("#modeFast"), modeDeep = $("#modeDeep"), modeHint = $("#modeHint");
 
-    let history = [], controller = null, busy = false, geminiOn = false;
+    let history = [], controller = null, busy = false;
     let activeAttach = null;
     let currentMode = "fast"; // 'fast' | 'deep'
     let availableModels = [];
@@ -1970,7 +1970,7 @@
     }
 
     function updateTexts() {
-      if (subtitle) subtitle.textContent = geminiOn ? "مواد الكلية محليًا + أسئلة خارج المنهج عبر Gemini" : "مواد الكلية تُجاب محليًا من الكتب";
+      if (subtitle) subtitle.textContent = "مواد الكلية تُجاب محليًا من الكتب";
     }
     function scrollDown() { chat.scrollTop = chat.scrollHeight; }
 
@@ -2015,8 +2015,8 @@
       const d = document.createElement("details");
       d.className = "tool-item" + (ev.ok ? "" : " bad");
       const s = document.createElement("summary");
-      if (ev.name === "gemini_fallback") s.textContent = ev.ok ? "🌐 تم الاستعانة بـ Gemini (أونلاين)" : "🌐 تعذّر الوصول لـ Gemini";
-      else { const args = Object.values(ev.args || {}).join("، "); s.textContent = "🔍 " + ev.name + (args ? " (" + args + ")" : "") + (ev.ok ? "" : " — فشل"); }
+      const args = Object.values(ev.args || {}).join("، ");
+      s.textContent = "🔍 " + ev.name + (args ? " (" + args + ")" : "") + (ev.ok ? "" : " — فشل");
       const pre = document.createElement("pre"); pre.textContent = JSON.stringify(ev.result, null, 2);
       d.append(s, pre); a.tools.appendChild(d);
     }
@@ -2097,7 +2097,7 @@
         for (const n of names) { const o = document.createElement("option"); o.value = n; o.textContent = n; modelSel.appendChild(o); }
         if (names.includes(s.defaultModel)) modelSel.value = s.defaultModel;
         setMode(currentMode, false);
-        geminiOn = !!s.gemini; updateTexts();
+        updateTexts();
         dot.className = "status-dot " + (s.ollama ? "on" : "off");
         statusText.textContent = s.ollama ? "متصل" : "غير متصل";
       } catch {
